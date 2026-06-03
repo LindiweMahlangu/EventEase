@@ -1,0 +1,60 @@
+﻿@model EventEase.Models.Venue
+@{
+    ViewData["Title"] = "Add venue";
+}
+
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="ee-card">
+            <h6 class="mb-4" style="font-weight:600">New venue details</h6>
+            <form asp-action="Create" method="post" enctype="multipart/form-data">
+                <div asp-validation-summary="ModelOnly" class="alert alert-danger small"></div>
+
+                <div class="mb-3">
+                    <label asp-for="Name" class="form-label small fw-semibold"></label>
+                    <input asp-for="Name" class="form-control form-control-sm"
+                           placeholder="e.g. Grand Hall" />
+                    <span asp-validation-for="Name" class="text-danger small"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="Address" class="form-label small fw-semibold"></label>
+                    <input asp-for="Address" class="form-control form-control-sm"
+                           placeholder="e.g. 12 Main Street, Cape Town" />
+                    <span asp-validation-for="Address" class="text-danger small"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="Capacity"  class="form-label small fw-semibold"></label>
+                    <input asp-for="Capacity" class="form-control form-control-sm"
+                           placeholder="e.g. 500" />
+                    <span asp-validation-for="Capacity" class="text-danger small"></span>
+                </div>
+
+                <div class="mb-4">
+                    <label class="form-label small fw-semibold">Venue image</label>
+                    <div style="border:1.5px dashed #dee2e6;border-radius:8px;padding:24px;text-align:center;color:#6c757d">
+                        <i class="ti ti-upload" style="font-size:28px;display:block;margin-bottom:8px"></i>
+                        <input type="file" name="imageFile" accept="image/*"
+                               class="form-control form-control-sm" />
+                        <div class="mt-2" style="font-size:11px">PNG, JPG up to 5MB</div>
+                    </div>
+                </div>
+
+                <div class="d-flex gap-2">
+                    <button type="submit" class="btn btn-primary btn-sm">
+                        <i class="ti ti-check me-1"></i>Create venue
+                    </button>
+                    <a asp-action="Index" class="btn btn-outline-secondary btn-sm">Cancel</a>
+                </div>
+
+                <div class="d-flex gap-2">
+                    <button type="submit" class="btn btn-primary btn-sm">
+                        <i class="ti ti-check me-1"></i>Create venue
+                    </button>
+                    <a asp-action="Index" class="btn btn-outline-secondary btn-sm">Cancel</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,67 @@
+﻿@model IEnumerable<EventEase.Models.Venue>
+@{
+    ViewData["Title"] = "Venues";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+        <h5 class="mb-0">All venues</h5>
+        <small class="text-muted">@Model.Count() venues registered</small>
+    </div>
+    <a asp-action="Create" class="btn btn-primary btn-sm">
+        <i class="ti ti-plus me-1"></i>Add venue
+    </a>
+</div>
+
+<div class="row g-3">
+    @foreach (var venue in Model)
+    {
+        <div class="col-md-4">
+            <div class="ee-card p-0 overflow-hidden">
+                <div class="venue-img-placeholder">
+                    @if (!string.IsNullOrEmpty(venue.Image))
+                    {
+                        <img src="@venue.Image" alt="@venue.Name"
+                             style="width:100%;height:100%;object-fit:cover;border-radius:8px 8px 0 0" />
+                    }
+                    else
+                    {
+                        <i class="ti ti-building" style="font-size:36px"></i>
+                    }
+                </div>
+                <div class="p-3">
+                    <div style="font-weight:600;font-size:14px;margin-bottom:3px">@venue.Name</div>
+                    <div style="font-size:12px;color:#6c757d;margin-bottom:10px">
+                        <i class="ti ti-map-pin" style="font-size:13px"></i>
+                        @venue.Address &nbsp;·&nbsp; Cap: @venue.Capacity
+                    </div>
+                    <div class="d-flex gap-2">
+                        <a asp-action="Details" asp-route-id="@venue.VanueId"
+                               class="btn btn-sm btn-outline-secondary">
+                            <i class="ti ti-eye"></i>
+                        </a>
+                        <a asp-action="Edit" asp-route-id="@venue.VanueId"
+                               class="btn btn-sm btn-outline-secondary">
+                            <i class="ti ti-edit"></i>
+                        </a>
+                        <a asp-action="Delete" asp-route-id="@venue.VanueId"
+                               class="btn btn-sm btn-outline-danger">
+                            <i class="ti ti-trash"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    }
+    <div class="col-md-4">
+        <a asp-action="Create" class="text-decoration-none">
+            <div class="ee-card h-100 d-flex align-items-center justify-content-center"
+                 style="min-height:190px;border-style:dashed;color:#6c757d;cursor:pointer">
+                <div class="text-center">
+                    <i class="ti ti-plus" style="font-size:28px;display:block;margin-bottom:6px"></i>
+                    <span style="font-size:13px">Add new venue</span>
+                </div>
+            </div>
+        </a>
+    </div>
+</div>

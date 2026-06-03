@@ -1,0 +1,8 @@
+/* Reset Bootstrap navbar interference */
+.navbar {
+    display: none !important;
+}
+
+footer {
+    display: none !important;
+}

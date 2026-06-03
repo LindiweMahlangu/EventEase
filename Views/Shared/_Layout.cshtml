@@ -1,0 +1,291 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] — EventEase</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@@tabler/icons-webfont@latest/dist/tabler-icons.min.css" />
+    <style>
+            :root {
+                --sidebar-width: 220px;
+                --topbar-height: 56px;
+                --primary: #185FA5;
+                --primary-dark: #0C447C;
+                --sidebar-bg: #f8f9fa;
+                --border: #e9ecef;
+            }
+
+            body { margin: 0; font-family: 'Segoe UI', sans-serif; background: #f4f5f7; }
+
+            .app-wrapper { display: flex; min-height: 100vh; }
+
+            /* Sidebar */
+            .sidebar {
+                width: var(--sidebar-width);
+                background: var(--sidebar-bg);
+                border-right: 1px solid var(--border);
+                display: flex;
+                flex-direction: column;
+                position: fixed;
+                top: 0; left: 0; bottom: 0;
+                z-index: 100;
+            }
+
+            .sidebar-logo {
+                padding: 18px 20px;
+                border-bottom: 1px solid var(--border);
+                font-weight: 600;
+                font-size: 16px;
+                color: var(--primary);
+                display: flex;
+                align-items: center;
+                gap: 10px;
+                text-decoration: none;
+            }
+
+            .sidebar-logo i { font-size: 22px; }
+
+            .sidebar-nav { flex: 1; padding: 10px 0; overflow-y: auto; }
+
+            .nav-section-label {
+                font-size: 10px;
+                font-weight: 600;
+                text-transform: uppercase;
+                letter-spacing: 0.08em;
+                color: #adb5bd;
+                padding: 12px 20px 4px;
+            }
+
+            .nav-link-item {
+                display: flex;
+                align-items: center;
+                gap: 10px;
+                padding: 9px 20px;
+                color: #495057;
+                text-decoration: none;
+                font-size: 13.5px;
+                border-left: 3px solid transparent;
+                transition: all 0.15s;
+            }
+
+            .nav-link-item:hover {
+                background: #edf2ff;
+                color: var(--primary);
+                text-decoration: none;
+            }
+
+            .nav-link-item.active {
+                background: #e8f0fe;
+                color: var(--primary);
+                font-weight: 600;
+                border-left-color: var(--primary);
+            }
+
+            .nav-link-item i { font-size: 18px; flex-shrink: 0; }
+
+            .sidebar-footer {
+                padding: 14px 20px;
+                border-top: 1px solid var(--border);
+                display: flex;
+                align-items: center;
+                gap: 10px;
+            }
+
+            .avatar {
+                width: 32px; height: 32px;
+                border-radius: 50%;
+                background: #dbeafe;
+                color: var(--primary);
+                display: flex; align-items: center; justify-content: center;
+                font-size: 12px; font-weight: 600;
+                flex-shrink: 0;
+            }
+
+            /* Main content */
+            .main-content {
+                margin-left: var(--sidebar-width);
+                flex: 1;
+                display: flex;
+                flex-direction: column;
+                min-height: 100vh;
+            }
+
+            .topbar {
+                height: var(--topbar-height);
+                background: #fff;
+                border-bottom: 1px solid var(--border);
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                padding: 0 24px;
+                position: sticky;
+                top: 0;
+                z-index: 50;
+            }
+
+            .topbar-title { font-weight: 600; font-size: 15px; color: #212529; }
+
+            .page-body { padding: 24px; flex: 1; }
+
+            /* Cards */
+            .ee-card {
+                background: #fff;
+                border: 1px solid var(--border);
+                border-radius: 10px;
+                padding: 20px;
+            }
+
+            /* Metric cards */
+            .metric-card {
+                background: #f8f9fa;
+                border-radius: 10px;
+                padding: 16px;
+            }
+
+            .metric-label { font-size: 12px; color: #6c757d; margin-bottom: 4px; }
+            .metric-value { font-size: 26px; font-weight: 600; }
+
+            /* Badges */
+            .badge-confirmed { background: #d1fae5; color: #065f46; }
+            .badge-pending   { background: #fef3c7; color: #92400e; }
+            .badge-cancelled { background: #fee2e2; color: #991b1b; }
+
+            /* Tables */
+            .ee-table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+            .ee-table th {
+                text-align: left; padding: 10px 14px;
+                background: #f8f9fa;
+                border-bottom: 1px solid var(--border);
+                font-size: 11px; font-weight: 600;
+                text-transform: uppercase; letter-spacing: 0.05em;
+                color: #6c757d;
+            }
+            .ee-table td { padding: 11px 14px; border-bottom: 1px solid var(--border); color: #212529; }
+            .ee-table tr:last-child td { border-bottom: none; }
+            .ee-table tr:hover td { background: #f8f9fa; }
+
+            /* Alerts */
+            .alert-dismissible .btn-close { padding: 0.75rem; }
+
+            /* Venue image placeholder */
+            .venue-img-placeholder {
+                height: 100px;
+                border-radius: 8px 8px 0 0;
+                display: flex; align-items: center; justify-content: center;
+                font-size: 32px; color: #fff;
+                background: linear-gradient(135deg, #185FA5, #0C447C);
+            }
+
+            /* Filter card */
+            .filter-card {
+                background: #fff;
+                border: 1px solid var(--border);
+                border-radius: 10px;
+                padding: 16px 20px;
+                margin-bottom: 18px;
+            }
+
+            .filter-label {
+                font-size: 11px; font-weight: 600;
+                text-transform: uppercase;
+                letter-spacing: 0.05em;
+                color: #6c757d;
+                margin-bottom: 10px;
+            }
+    </style>
+</head>
+<body>
+    <div class="app-wrapper">
+
+        <!-- SIDEBAR -->
+        <aside class="sidebar">
+            <a class="sidebar-logo" asp-controller="Home" asp-action="Index">
+                <i class="ti ti-calendar-event"></i> EventEase
+            </a>
+
+            <nav class="sidebar-nav">
+                <div class="nav-section-label">Overview</div>
+                <a class="nav-link-item @(ViewContext.RouteData.Values["controller"]?.ToString() == "Home" ? "active" : "")"
+                       asp-controller="Home" asp-action="Index">
+                    <i class="ti ti-dashboard"></i> Dashboard
+                </a>
+
+                <div class="nav-section-label">Manage</div>
+                <a class="nav-link-item @(ViewContext.RouteData.Values["controller"]?.ToString() == "Venues" ? "active" : "")"
+                       asp-controller="Venues" asp-action="Index">
+                    <i class="ti ti-building"></i> Venues
+                </a>
+                <a class="nav-link-item @(ViewContext.RouteData.Values["controller"]?.ToString() == "Events" ? "active" : "")"
+                       asp-controller="Events" asp-action="Index">
+                    <i class="ti ti-calendar"></i> Events
+                </a>
+                <a class="nav-link-item @(ViewContext.RouteData.Values["controller"]?.ToString() == "Bookings" ? "active" : "")"
+                       asp-controller="Bookings" asp-action="Index">
+                    <i class="ti ti-bookmark"></i> Bookings
+                </a>
+
+                <div class="nav-section-label">Create</div>
+                <a class="nav-link-item" asp-controller="Venues" asp-action="Create">
+                    <i class="ti ti-building-plus"></i> Add venue
+                </a>
+                <a class="nav-link-item" asp-controller="Events" asp-action="Create">
+                    <i class="ti ti-calendar-plus"></i> Add event
+                </a>
+                <a class="nav-link-item" asp-controller="Bookings" asp-action="Create">
+                    <i class="ti ti-plus"></i> Add booking
+                </a>
+                <div class="nav-section-label">Contact</div>
+                 <a class="nav-link-item" asp-controller="Contact" asp-action="Index">
+                    <i class="ti ti-phone"></i> Contact Us
+                </a>
+            </nav>
+
+            <div class="sidebar-footer">
+                <div class="avatar">AU</div>
+                <div>
+                    <div style="font-size: 13px; font-weight: 600;">Admin User</div>
+                    <div style="font-size: 11px; color: #6c757d;">Administrator</div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- MAIN -->
+        <div class="main-content">
+            <header class="topbar">
+                <span class="topbar-title">@ViewData["Title"]</span>
+                <span style="font-size: 12px; color: #6c757d;">
+                    @DateTime.Now.ToString("dddd, d MMMM yyyy")
+                </span>
+            </header>
+
+            <main class="page-body">
+                @if (TempData["Error"] != null)
+                {
+                    <div class="alert alert-danger alert-dismissible fade show mb-4" role="alert">
+                        <i class="ti ti-alert-triangle me-2"></i>
+                        @TempData["Error"]
+                        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                    </div>
+                }
+                @if (TempData["Success"] != null)
+                {
+                    <div class="alert alert-success alert-dismissible fade show mb-4" role="alert">
+                        <i class="ti ti-check me-2"></i>
+                        @TempData["Success"]
+                        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                    </div>
+                }
+
+                @RenderBody()
+            </main>
+        </div>
+    </div>
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

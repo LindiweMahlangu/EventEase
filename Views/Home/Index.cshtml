@@ -1,0 +1,109 @@
+﻿@{
+    ViewData["Title"] = "Dashboard";
+    var recentBookings = ViewData["RecentBookings"] as List<EventEase.Models.Booking>;
+    var upcomingEvents = ViewData["UpcomingEvents"] as List<EventEase.Models.Event>;
+}
+
+<!-- Metric cards -->
+<div class="row g-3 mb-4">
+    <div class="col-md-3">
+        <div class="metric-card">
+            <div class="metric-label">Total venues</div>
+            <div class="metric-value" style="color:#185FA5">@ViewData["TotalVenues"]</div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="metric-card">
+            <div class="metric-label">Total events</div>
+            <div class="metric-value" style="color:#3B6D11">@ViewData["TotalEvents"]</div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="metric-card">
+            <div class="metric-label">Active bookings</div>
+            <div class="metric-value" style="color:#854F0B">@ViewData["TotalBookings"]</div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="metric-card">
+            <div class="metric-label">Cancelled</div>
+            <div class="metric-value" style="color:#A32D2D">@ViewData["Cancelled"]</div>
+        </div>
+    </div>
+</div>
+
+<div class="row g-3">
+    <!-- Recent bookings -->
+    <div class="col-md-6">
+        <div class="ee-card h-100">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+                <span style="font-weight:600;font-size:14px">Recent bookings</span>
+                <a asp-controller="Bookings" asp-action="Index"
+                   class="btn btn-sm btn-outline-secondary">View all</a>
+            </div>
+            @if (recentBookings != null && recentBookings.Any())
+            {
+                @foreach (var b in recentBookings)
+                {
+                    <div class="d-flex align-items-center gap-3 py-2 border-bottom">
+                        <div class="avatar"
+                             style="background:@(b.Status == "Confirmed" ? "#d1fae5" : b.Status == "Cancelled" ? "#fee2e2" : "#fef3c7");
+                            color:@(b.Status == "Confirmed" ? "#065f46" : b.Status == "Cancelled" ? "#991b1b" : "#92400e")">
+                            <i class="ti @(b.Status == "Confirmed" ? "ti-check" : b.Status == "Cancelled" ? "ti-x" : "ti-clock")"></i>
+                        </div>
+                        <div class="flex-grow-1">
+                            <div style="font-size:13px;font-weight:500">
+                                @b.Venue?.Name — @b.Event?.Name
+                            </div>
+                            <div style="font-size:11px;color:#6c757d">
+                                @b.BookingDate.ToString("d MMM yyyy")
+                            </div>
+                        </div>
+                        <span class="badge @(b.Status == "Confirmed" ? "badge-confirmed" : b.Status == "Cancelled" ? "badge-cancelled" : "badge-pending")">
+                            @b.Status
+                        </span>
+                    </div>
+                }
+            }
+            else
+            {
+                <p class="text-muted small">No bookings yet.</p>
+            }
+        </div>
+    </div>
+
+    <!-- Upcoming events -->
+    <div class="col-md-6">
+        <div class="ee-card h-100">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+                <span style="font-weight:600;font-size:14px">Upcoming events</span>
+                <a asp-controller="Events" asp-action="Index"
+                   class="btn btn-sm btn-outline-secondary">View all</a>
+            </div>
+            @if (upcomingEvents != null && upcomingEvents.Any())
+            {
+                @foreach (var e in upcomingEvents)
+                {
+                    <div class="d-flex align-items-center gap-3 py-2 border-bottom">
+                        <div class="avatar" style="background:#dbeafe;color:#185FA5">
+                            <i class="ti ti-calendar"></i>
+                        </div>
+                        <div class="flex-grow-1">
+                            <div style="font-size:13px;font-weight:500">@e.Name</div>
+                            <div style="font-size:11px;color:#6c757d">
+                                @e.StartDate.ToString("d MMM yyyy") · @e.Venue?.Name
+                            </div>
+                        </div>
+                        <span class="badge" style="background:#e8f0fe;color:#185FA5">
+                            @(e.EventType?.Name ?? "Event")
+                        </span>
+                    </div>
+                }
+            }
+            else
+            {
+                <p class="text-muted small">No upcoming events.</p>
+            }
+        </div>
+    </div>
+</div>
